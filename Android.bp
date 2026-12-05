@@ -1,7 +1,12 @@
+//
+// SPDX-FileCopyrightText: 2026 Redwood-AOSP
+// SPDX-License-Identifier: Apache-2.0
+//
+
 android_app_import {
     name: "ViPER4AndroidFX",
     owner: "ViperFX",
-    apk: "prebuilts/viperfx-release.apk",
+    apk: "prebuilts/ViPER4Android-2.1.2.apk",
     preprocessed: true,
     presigned: true,
     dex_preopt: {
@@ -15,11 +20,12 @@ android_app_import {
         "androidx.window.extensions",
         "androidx.window.sidecar",
     ],
+    privileged: true,
     system_ext_specific: true,
     required: [
         "libv4a_re",
         "preinstalled-packages-platform-viperfx.xml",
-        "ViPER4AndroidFXOverlay",
+        "privapp-permissions-viper4android.xml",
     ],
 }
 
@@ -27,5 +33,12 @@ prebuilt_etc {
     name: "preinstalled-packages-platform-viperfx.xml",
     src: "preinstalled-packages-platform-viperfx.xml",
     relative_install_path: "sysconfig",
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-viper4android.xml",
+    src: "privapp-permissions-viper4android.xml",
+    relative_install_path: "permissions",
     system_ext_specific: true,
 }

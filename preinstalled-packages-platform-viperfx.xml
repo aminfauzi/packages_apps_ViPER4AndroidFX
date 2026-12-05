@@ -4,8 +4,8 @@
   SPDX-License-Identifier: Apache-2.0
 -->
 <config>
-    <!-- ViPER4Android FX -->
-    <install-in-user-type package="com.wstxda.viper4android">
+    <!-- ViPER4Android -->
+    <install-in-user-type package="com.llsl.viper4android">
         <install-in user-type="FULL" />
         <install-in user-type="PROFILE" />
         <do-not-install-in user-type="android.os.usertype.profile.CLONE" />

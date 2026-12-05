@@ -1,10 +1,9 @@
 #pragma once
 
-#include <vector>
-#include <cstddef>
 #include "essential.h"
 #include "viper/ViPER.h"
 #include <string>
+#include <vector>
 
 class ViperContext {
 public:
@@ -19,27 +18,36 @@ public:
 
     ViperContext();
 
-    int32_t handleCommand(uint32_t cmdCode, uint32_t cmdSize, void *pCmdData, uint32_t *replySize, void *pReplyData);
-    int32_t process(audio_buffer_t *inBuffer, audio_buffer_t *outBuffer);
+    int32_t HandleCommand(
+        uint32_t cmd_code,
+        uint32_t cmd_size,
+        void *cmd_data,
+        uint32_t *reply_size,
+        void *reply_data
+    );
+    int32_t Process(audio_buffer_t *in_buffer, audio_buffer_t *out_buffer);
 
 private:
-    effect_config_t config;
-    DisableReason disableReason;
-    std::string disableReasonMessage;
+    effect_config_t config_;
+    DisableReason disable_reason_;
+    std::string disable_reason_message_;
 
     // Processing buffer
-    std::vector<float> buffer;
-    size_t bufferFrameCount;
+    std::vector<float> buffer_;
+    size_t buffer_frame_count_;
 
     // Viper
-    bool enabled;
-    ViPER viper;
+    bool enable_;
+    ViPER viper_;
 
-    static void copyBufferConfig(buffer_config_t *dest, buffer_config_t *src);
-    void handleSetConfig(effect_config_t *newConfig);
-    int32_t handleSetParam(effect_param_t *pCmdParam, void *pReplyData);
-    int32_t handleGetParam(effect_param_t *pCmdParam, effect_param_t *pReplyParam, uint32_t *pReplySize);
+    static void CopyBufferConfig(buffer_config_t *dest, const buffer_config_t *src);
+    void HandleSetConfig(const effect_config_t *new_config);
 
-    void setDisableReason(DisableReason reason);
-    void setDisableReason(DisableReason reason, std::string message);
+    int32_t HandleSetParam(effect_param_t *cmd_param, void *reply_data);
+    int32_t HandleGetParam(
+        effect_param_t *cmd_param, effect_param_t *reply_param, uint32_t *reply_size
+    );
+
+    void SetDisableReason(DisableReason reason);
+    void SetDisableReason(DisableReason reason, std::string message);
 };
