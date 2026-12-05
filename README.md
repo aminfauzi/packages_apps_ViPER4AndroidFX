@@ -3,16 +3,23 @@
 ViPER4Android 2.1.2 packaged for AOSP-based ROMs, with the ViPERFX_RE legacy
 driver and the ViPERDSP engine built from source.
 
+## Migration
+
+This repository was renamed from `android_packages_apps_ViPER4AndroidFX` to
+`android_packages_apps_ViPER4Android`, and the Soong module from
+`ViPER4AndroidFX` to `ViPER4Android`. The old GitHub URL redirects, but
+manifests should use the new name and path.
+
 ## Integration
 
-1. Clone this repo to `packages/apps/ViPER4AndroidFX`.
+1. Clone this repo to `packages/apps/ViPER4Android`.
 
 2. Add the package to your device tree:
 
 ```Makefile
 # ViPER4Android
 PRODUCT_PACKAGES += \
-    ViPER4AndroidFX
+    ViPER4Android
 ```
 
 3. Add these entries to your device tree's `audio_effects.xml`:

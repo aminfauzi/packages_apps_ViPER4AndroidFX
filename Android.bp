@@ -4,7 +4,7 @@
 //
 
 android_app_import {
-    name: "ViPER4AndroidFX",
+    name: "ViPER4Android",
     owner: "ViperFX",
     apk: "prebuilts/ViPER4Android-2.1.2.apk",
     preprocessed: true,
