@@ -30,6 +30,9 @@ cc_library_static {
         "ViPERDSP",
         "ViPERDSP/include",
     ],
+    header_libs: [
+        "liblog_headers",
+    ],
     srcs: [
         "ViPERDSP/viper/**/*.cpp",
         "ViPERDSP/viper/utils/pffft.c",
